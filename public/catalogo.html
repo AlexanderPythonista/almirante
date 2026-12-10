@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Digital de Uniformes y Accesorios | U.E.P. Almirante José Prudencio Padilla</title>
+  <meta name="description" content="Catálogo oficial de uniformes escolares, franelas deportivas, insignias y accesorios de la U.E.P. Almirante José Prudencio Padilla. Consulta precios y solicita tu pedido.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a2f6c">
+  <link rel="canonical" href="/shop">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:title" content="Catálogo Digital Oficial | U.E.P. Almirante José Prudencio Padilla">
+  <meta property="og:description" content="Uniformes reglamentarios, insignias y accesorios escolares oficiales.">
+  <meta property="og:image" content="/img/productos/chemiseazul.png">
+
+  <link rel="icon" type="image/png" href="/img/brand/escudo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/catalogo.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Catálogo Escolar - U.E.P. Almirante José Prudencio Padilla",
+    "description": "Tienda oficial de uniformes escolares e insignias institucionales."
+  }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Navegación del catálogo">
+      <a href="/" class="logo">
+        <img src="/img/brand/escudo.png" alt="Escudo U.E.P. Almirante José Prudencio Padilla" width="36" height="38">
+        <span>Prudencio<span>Padilla</span></span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="nav-link-btn"><i class="fas fa-home"></i> Inicio</a>
+        <a href="/incidencias" class="nav-link-btn"><i class="fas fa-clipboard-list"></i> Control</a>
+        <button type="button" class="cart-btn" id="cartBtn">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Carrito</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Catálogo Digital</h1>
+        <p>Uniformes oficiales y accesorios reglamentarios para tu formación integral. ¡Elige tu talla!</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="filters" role="group" aria-label="Filtros por categoría">
+          <button type="button" class="filter-btn active" data-filter="todos"><i class="fas fa-th"></i> Todos</button>
+          <button type="button" class="filter-btn" data-filter="uniforme"><i class="fas fa-tshirt"></i> Uniformes</button>
+          <button type="button" class="filter-btn" data-filter="accesorio"><i class="fas fa-award"></i> Accesorios</button>
+        </div>
+        <div class="search-box">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <input type="search" id="searchProduct" placeholder="Buscar prenda o accesorio..." aria-label="Buscar producto">
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <div style="text-align:center; padding:2rem; grid-column:1/-1;">Cargando productos...</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 U.E.P. Almirante José Prudencio Padilla. Todos los derechos reservados. | Uniformes y accesorios oficiales</p>
+  </footer>
+
+  <!-- Carrito -->
+  <div class="cart-modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2 class="cart-title" id="cartTitle"><i class="fas fa-shopping-cart"></i> Mi Carrito</h2>
+        <button type="button" class="close-cart" id="closeCart" aria-label="Cerrar carrito"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p style="text-align: center; color: var(--gray-500); padding: 2rem;">Tu carrito está vacío</p>
+      </div>
+      <div class="cart-summary" id="cartSummary" style="display: none;">
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <hr>
+        <div class="summary-row"><span class="summary-total">Total</span><span class="summary-total" id="total">$0.00</span></div>
+        <button type="button" class="btn-checkout" id="checkoutBtn"><i class="fas fa-credit-card"></i> Confirmar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout -->
+  <div class="cart-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2 class="cart-title" id="checkoutTitle"><i class="fas fa-user-check"></i> Confirmar Pedido</h2>
+        <button type="button" class="close-cart" id="closeCheckout" aria-label="Cerrar formulario"><i class="fas fa-times"></i></button>
+      </div>
+      <form class="checkout-form" id="checkoutForm">
+        <div class="form-row">
+          <div class="form-group"><label for="firstName">Primer Nombre *</label><input type="text" id="firstName" required></div>
+          <div class="form-group"><label for="secondName">Segundo Nombre</label><input type="text" id="secondName"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="firstLastname">Primer Apellido *</label><input type="text" id="firstLastname" required></div>
+          <div class="form-group"><label for="secondLastname">Segundo Apellido</label><input type="text" id="secondLastname"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="cedula">Cédula *</label><input type="text" id="cedula" required></div>
+          <div class="form-group"><label for="phone">Teléfono *</label><input type="tel" id="phone" required></div>
+        </div>
+        <div class="form-group"><label for="address">Dirección Completa *</label><textarea id="address" rows="3" required></textarea></div>
+        <button type="submit" class="btn-checkout"><i class="fab fa-whatsapp"></i> Enviar Pedido por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/catalogo.js" defer></script>
+</body>
+</html>

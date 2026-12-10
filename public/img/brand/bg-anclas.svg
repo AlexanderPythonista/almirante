@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <rect width="180" height="180" fill="#09429c"/>
+  <g fill="none" stroke="#062f73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <g transform="translate(45,45) scale(0.85)">
+      <circle cx="0" cy="-16" r="5"/>
+      <line x1="0" y1="-11" x2="0" y2="18"/>
+      <line x1="-10" y1="-3" x2="10" y2="-3"/>
+      <path d="M-16,8 C-14,18 -6,21 0,21 C6,21 14,18 16,8"/>
+      <polyline points="-19,12 -16,7 -11,10"/>
+      <polyline points="19,12 16,7 11,10"/>
+    </g>
+    <g transform="translate(135,135) scale(0.85)">
+      <circle cx="0" cy="-16" r="5"/>
+      <line x1="0" y1="-11" x2="0" y2="18"/>
+      <line x1="-10" y1="-3" x2="10" y2="-3"/>
+      <path d="M-16,8 C-14,18 -6,21 0,21 C6,21 14,18 16,8"/>
+      <polyline points="-19,12 -16,7 -11,10"/>
+      <polyline points="19,12 16,7 11,10"/>
+    </g>
+  </g>
+</svg>

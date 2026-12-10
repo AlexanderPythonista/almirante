@@ -1,0 +1,229 @@
+Manual de Usuario – Sistema de Incidencias Escolares + Bot de Telegram
+1. Requisitos previos
+Node.js (v16 o superior)
+
+PostgreSQL (v12 o superior)
+
+Telegram (cuenta y bot creado con @BotFather)
+
+Navegador web (Chrome, Firefox, Edge)
+
+2. Instalación y configuración
+2.1. Crear la base de datos y las tablas
+Ejecuta los siguientes comandos SQL en tu PostgreSQL (por ejemplo, usando pgAdmin o psql).
+
+sql
+-- Tabla de estudiantes
+CREATE TABLE IF NOT EXISTS students (
+    cedula VARCHAR(20) PRIMARY KEY,
+    nombres VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    seccion VARCHAR(5) NOT NULL,
+    email_representante VARCHAR(150) NOT NULL,
+    telefono_representante VARCHAR(20)
+);
+
+-- Tabla de incidencias
+CREATE TABLE IF NOT EXISTS incidents (
+    id BIGSERIAL PRIMARY KEY,
+    student_cedula VARCHAR(20) NOT NULL REFERENCES students(cedula) ON DELETE CASCADE,
+    articulo INTEGER NOT NULL,
+    descripcion TEXT NOT NULL,
+    fecha DATE NOT NULL,
+    color VARCHAR(10) NOT NULL,
+    active BOOLEAN DEFAULT TRUE,
+    profesor_nombre VARCHAR(100),
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Tabla de usuarios (login)
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL CHECK (role IN ('profesor', 'admin', 'representante'))
+);
+
+-- Tabla de tokens para recuperación de contraseña (deep links)
+CREATE TABLE IF NOT EXISTS password_reset_tokens (
+    id SERIAL PRIMARY KEY,
+    cedula VARCHAR(20) NOT NULL,
+    token VARCHAR(64) NOT NULL UNIQUE,
+    used BOOLEAN DEFAULT FALSE,
+    expires_at TIMESTAMP NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabla de códigos numéricos de verificación
+CREATE TABLE IF NOT EXISTS password_resets (
+    id SERIAL PRIMARY KEY,
+    cedula VARCHAR(20) NOT NULL,
+    code VARCHAR(6) NOT NULL,
+    expires_at TIMESTAMP NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+2.2. Crear el archivo .env
+En la raíz del proyecto crea un archivo .env con:
+
+text
+DB_USER=user
+DB_PASSWORD=password
+DB_HOST=localhost
+DB_NAME=db
+DB_PORT=5432
+TELEGRAM_BOT_TOKEN=TU_TOKEN_AQUI
+
+
+2.3. Instalar dependencias
+bash
+npm install
+2.4. Iniciar el servidor
+bash
+npm start
+Verás en la consola:
+
+text
+✅ Conectado a PostgreSQL
+👑 Usuario admin creado
+👨‍🏫 Usuario profesor creado
+🤖 Bot @TuBotUsername listo
+🚀 Bot de Telegram iniciado
+🌐 Servidor Express en http://localhost:3000
+Ahora abre tu navegador en http://localhost:3000/incidencias.
+
+3. Manual de usuario – Roles
+3.1. Pantalla de inicio de sesión
+https://via.placeholder.com/400x300?text=Login
+
+Rol: selecciona entre Profesor, Administrador o Representante.
+
+Usuario:
+
+Administrador: admin
+
+Profesor: profesor (o los que hayas creado)
+
+Representante: su cédula (debe existir en la tabla students)
+
+Contraseña:
+
+Administrador: admin
+
+Profesor: profesor (por defecto)
+
+Representante: su cédula (inicialmente)
+
+Olvidaste tu contraseña → ver sección 4.
+
+3.2. Administrador
+Una vez que inicias sesión como admin, aparecen botones adicionales en la barra superior:
+
+Nuevo alumno: agrega un estudiante.
+
+Añadir profesor: crea un nuevo usuario profesor.
+
+Ver profesores: lista profesores, muestra/oculta contraseña, permite cambiar contraseña.
+
+Historial: muestra todas las incidencias registradas (activas e inactivas) con filtro por fecha.
+
+Secciones: vista de todas las secciones (1A, 1B, …, 5D). Al hacer clic en una sección ves los alumnos, y haciendo clic en "Ver incidencias" puedes agregar o eliminar incidencias.
+
+
+Funcionalidades del administrador
+Crear profesor: desde el botón "Añadir profesor" ingresas usuario y contraseña. El nuevo profesor podrá iniciar sesión con esas credenciales.
+
+Cambiar contraseña de profesor: desde "Ver profesores" haces clic en "Cambiar contraseña".
+
+Eliminar incidencias: dentro del perfil de un alumno (desde la vista de sección) puedes eliminar incidencias individuales.
+
+Ver historial completo: incluye fecha/hora, profesor que registró, estudiante, artículo, estado (activa/eliminada) y datos del representante.
+
+3.3. Profesor
+El profesor ve las mismas secciones que el administrador, pero sólo puede agregar incidencias (no puede eliminarlas ni crear profesores). Al hacer clic en "Ver perfil" de un alumno:
+
+Muestra las incidencias actuales del alumno, con su color (verde = leve, naranja = media, rojo = grave).
+
+Abajo aparece una galería con los artículos predefinidos. Puedes hacer clic para seleccionar múltiples incidencias, luego presionar "Registrar seleccionadas". O doble clic para registrar una sola inmediatamente.
+
+Al registrar, se genera automáticamente un documento Word y un PDF (en la carpeta incidencias-generadas/) y se abren en el navegador para descargar o visualizar.
+
+El profesor también puede agregar nuevos alumnos desde el botón "Nuevo alumno".
+
+
+3.4. Representante
+El representante inicia sesión con su cédula (la misma del alumno) y la contraseña inicial es su cédula (puede cambiarla usando el bot de recuperación). Al ingresar:
+
+Ve el nombre del estudiante, sección y sus datos de contacto.
+
+Lista de incidencias que tiene su representado, con su color y fecha.
+
+Visualiza los documentos PDF generados (último y anteriores) directamente en el panel, con opción de descargarlos.
+
+
+No puede registrar incidencias, sólo consultar.
+
+4. Recuperación de contraseña con el bot de Telegram
+4.1. Desde la página web
+En la pantalla de login, haz clic en "¿Olvidaste tu contraseña?".
+
+Se abre un modal. Ingresa tu cédula (debes tener un estudiante registrado con esa cédula).
+
+Presiona "Enviar enlace".
+
+Aparecerá un botón verde "Abrir Telegram y recuperar". Haz clic en él.
+
+4.2. En Telegram
+Se abrirá el chat con el bot (si no lo tenías, se abre automáticamente).
+
+El bot te enviará un código de 6 dígitos (válido por 15 minutos).
+
+Escribe exactamente ese código en el chat y envía.
+
+El bot te pedirá tu nueva contraseña (mínimo 4 caracteres).
+
+Escribe la nueva contraseña y envíala.
+
+Recibirás el mensaje: 🔒 ¡Contraseña actualizada con éxito!.
+
+4.3. Iniciar sesión con la nueva contraseña
+Vuelve a la página web (/incidencias).
+
+Selecciona rol Representante.
+
+Usuario: tu cédula.
+
+Contraseña: la nueva que acabas de establecer.
+
+Inicia sesión normalmente.
+
+Nota: El enlace de recuperación expira en 15 minutos. Si no lo usas a tiempo, debes generar uno nuevo desde la web.
+
+5. Estructura de tablas (referencia rápida)
+Tabla	Columnas clave	Descripción
+students	cedula (PK), nombres, apellidos, seccion, email_representante, telefono_representante	Datos del alumno y su representante
+incidents	id, student_cedula (FK), articulo, descripcion, fecha, color, active, profesor_nombre, created_at	Incidencias registradas (activas o eliminadas lógicamente)
+users	id, username (UNIQUE), password (bcrypt), role (profesor/admin/representante)	Credenciales de acceso
+password_reset_tokens	id, cedula, token (UNIQUE), used, expires_at, created_at	Tokens para deep links (expiran en 15 min)
+password_resets	id, cedula, code, expires_at, created_at	Códigos numéricos de 6 dígitos para verificar identidad en el bot
+6. Solución de problemas comunes
+Problema	Posible solución
+No puedo iniciar sesión como representante	Asegúrate de que la cédula exista en students. Si no, créala como administrador o profesor.
+El bot dice "Enlace inválido o expirado"	Verifica que no hayan pasado más de 15 minutos. Si persiste, revisa la zona horaria (ver sección 7).
+No veo el botón "Nuevo alumno" en la barra	Asegúrate de haber iniciado sesión como administrador o profesor.
+Al registrar incidencias no se generan los PDF	Comprueba que la carpeta incidencias-generadas tenga permisos de escritura. Revisa la consola del servidor por errores.
+El bot no responde después de hacer clic en el enlace	Verifica que el token en .env sea correcto y que el bot esté corriendo. Reinicia el servidor.
+7. Ajuste de zona horaria (si el bot muestra "expirado" inmediatamente)
+Si después de generar el enlace y hacer clic obtienes "❌ Enlace inválido o expirado" aunque lo abras al instante, es un problema de zona horaria. Solución rápida: modifica la consulta del bot en server.js cambiando NOW() por NOW() AT TIME ZONE 'America/Caracas' (o tu zona local) dentro de la condición expires_at > NOW(). O mejor, unifica a UTC como se indica en la documentación técnica.
+
+8. Comandos útiles para el administrador del sistema
+Reiniciar el servidor después de cambios: npm start (detener con Ctrl+C).
+
+Ver registros de la consola: muestra todas las peticiones y errores.
+
+Acceder a la base de datos:
+
+bash
+psql -U user -d incidencias
+Listar tablas: \dt
+
+Ver contenido de una tabla: SELECT * FROM students;

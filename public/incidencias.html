@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Incidencias Escolares | U.E.P. Almirante José Prudencio Padilla</title>
+  <meta name="description" content="Portal de control académico, registro de incidencias escolares y consulta para docentes, coordinación y representantes.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a2f6c">
+  <link rel="icon" type="image/png" href="/img/brand/escudo.png">
+  <link rel="stylesheet" href="/css/incidencias.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js" defer></script>
+</head>
+<body>
+  <nav id="mainNavbar" style="display: none;">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <img src="/img/brand/escudo.png" alt="Escudo institucional">
+        <span>Sistema de Incidencias</span>
+      </div>
+      <div class="navbar-buttons"></div>
+    </div>
+  </nav>
+
+  <main class="app-wrapper">
+    <section id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <div class="login-header">
+          <img src="/img/brand/escudo.png" alt="Escudo U.E.P. Almirante José Prudencio Padilla">
+          <h1>Sistema de Incidencias</h1>
+          <p>Control académico y convivencia escolar</p>
+        </div>
+        <div class="login-body">
+          <div class="input-group">
+            <label for="roleSelect"><i class="fas fa-user-tag"></i> Rol</label>
+            <select id="roleSelect">
+              <option value="profesor">👨‍🏫 Profesor</option>
+              <option value="admin">👑 Administrador</option>
+              <option value="representante">👪 Representante</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="username"><i class="fas fa-user"></i> Usuario</label>
+            <input type="text" id="username" placeholder="usuario | admin | cédula" autocomplete="username">
+          </div>
+          <div class="input-group">
+            <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
+            <input type="password" id="password" placeholder="contraseña" autocomplete="current-password">
+          </div>
+          <button type="button" id="loginBtn" class="btn-primary">
+            <i class="fas fa-sign-in-alt"></i> Ingresar
+          </button>
+          <div id="loginError" class="error-message" role="alert"></div>
+          <div style="text-align: center; margin-top: 15px;">
+            <a href="#" id="forgotPasswordLink" style="color: #0a2f6c; text-decoration: none; font-size: 0.9rem;">
+              <i class="fas fa-key"></i> ¿Olvidaste tu contraseña?
+            </a>
+          </div>
+        </div>
+        <div class="login-footer">
+          <small>Representante: usuario y contraseña inicial = cédula del estudiante</small>
+          <a href="/"><i class="fas fa-arrow-left"></i> Volver al portal principal</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="appPanel" class="app-panel" style="display: none;"></div>
+  </main>
+
+  <!-- Modal recuperación de contraseña -->
+  <div id="resetPasswordModal" class="reset-modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="reset-modal-card">
+      <i class="fas fa-key" style="font-size: 2.2rem; color: #0a2f6c; margin-bottom: 10px;"></i>
+      <h3 id="resetTitle" style="margin-bottom: 6px;">Recuperar contraseña</h3>
+      <p style="font-size: 0.9rem; color: #475569;">Ingresa la cédula del estudiante (usuario de representante)</p>
+      <input type="text" id="resetCedula" placeholder="Cédula sin puntos" style="margin: 14px 0; text-align: center;">
+      <button type="button" id="submitResetBtn" class="btn-primary" style="margin-bottom: 10px;">📨 Generar enlace de Telegram</button>
+      <div id="resetResult" style="margin: 12px 0; font-size: 0.9rem;"></div>
+      <button type="button" id="cancelResetBtn" class="btn-secondary" style="background: #e2e8f0; color: #1e293b;">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="/js/incidencias.js" defer></script>
+</body>
+</html>
